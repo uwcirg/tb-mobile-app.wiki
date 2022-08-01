@@ -42,6 +42,8 @@ https://jakebathman.github.io/Markdown-Table-Generator/
 
 ## Environment Variable Definitions
 
+Example .env file using these definitions can be found here: [.sample.env](https://github.com/uwcirg/tb-foundation/blob/develop/.sample.env)
+
 **Variable**|**System Component**|**Explanation**|**Example Value:**|**Possible Values**
 -----|-----|-----|-----|-----
 DEFAULT\_LOCALE|Shared|Sets the default language for text translations in the frontend, and for notification translations on the backend|id|[en,es-Ar,id]
