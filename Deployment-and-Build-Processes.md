@@ -78,6 +78,10 @@ The React app has been dockerized to make deployment work more easily with ```do
 
 Some additions have been made to this process to add dynamic environment variables that depend on the docker-compose env of the deployment. This makes it possible to have multiple deployments with different settings without baking those variables into the image at build time.
 
+### Visual Explanation ( In progress need to update )
+
+<img width="4752" alt="Environment Documentation" src="https://user-images.githubusercontent.com/10137989/182255289-fce18691-cd0f-48a6-9a03-ad9e7dc0ec44.png">
+
 ### Stage One: Node Container
 
 * ```yarn build``` is run in the dockerfile
