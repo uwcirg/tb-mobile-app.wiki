@@ -1,4 +1,25 @@
-# Spin Up Documentation
+# Deployment Notes
+
+The project is composed of 6 services defined in the ```docker-compose.yml``` file on the backend repo ```tb-foudation```.
+
+bucket
+client
+redis
+web
+sidekiq
+db
+
+
+**Service name**|**Description**
+-----|-----
+bucket|Minio File Server
+client|React build served by Apache
+redis|Redis object database
+web|Rails API
+sidekiq|Rails Background Worker
+db|Postgres Database
+
+## Spin Up Documentation
 
 1. Clone `uwcirg/tb-foundation` code into the relevant folder on the CIRG servers filesystem
     1. Ask a CIRG team member ( Ivan or John ) about how the filesystem on the server works
@@ -14,7 +35,10 @@
     2. `docker-compose exec web bash -c "bundle exec rails db:schema:load”`  ( creates tables needed for the application )
 5. Add accounts that are needed for your deployment
     
-    
+
+<!---
+https://jakebathman.github.io/Markdown-Table-Generator/
+---> 
 
 ## Environment Variable Definitions
 
@@ -45,23 +69,25 @@ DEPLOY\_TIME\_ZONE|Back End| | |
 CORS\_ORIGINS|Back End| | | 
 SECRET\_KEY\_BASE|Back End| | | 
 
-Deploying:
 
-If you run into this error about an existing PID
+# Docker Build Process
 
-```
-web_1      | => Booting Puma
-web_1      | => Rails 6.0.4.4 application starting in production 
-web_1      | => Run `rails server --help` for more startup options
-web_1      | A server is already running. Check /foundation/tmp/pids/server.pid.
-web_1      | Exiting
-web_1      | Your RubyGems version (3.0.3) has a bug that prevents `required_ruby_version` from working for Bundler. Any scripts that use `gem install bundler` will break as soon as Bundler drops support for your Ruby version. Please upgrade RubyGems to avoid future breakage and silence this warning by running `gem update --system 3.2.3`
-```
+The React app has been dockerized to make deployment work more easily with ```docker-compose```. Here is an [article](https://medium.com/@shakyShane/lets-talk-about-docker-artifacts-27454560384f) that explains why we use a multi-stage build, please note that this project uses Apache instead of Nginx so the Dockerfile is a bit different. 
 
-Just hard kill the docker container and bring it back up:
+Some additions have been made to this process to add dynamic environment variables that depend on the docker-compose env of the deployment. This makes it possible to have multiple deployments with different settings without baking those variables into the image at build time.
 
-```
-docker-compose stop web
-docker-compose rm web
-docker-compose up -d
-```
+### Stage One: Node Container
+
+* ```yarn build``` is run in the dockerfile
+* Some env variables are baked into the build
+	* REACT\_APP\_BUILD\_NUMBER
+	* REACT\_APP\_GITHUB\_VERSION
+
+
+These are used to show a meaningful version within the app that is linked to git commit and tags
+Files output to /build folder
+
+### Stage Two: Apache Container
+
+* Files from stage one /build are copied into the default apache folder for serving
+* When the container is spun up ( ie. ```docker-compose up client``` ) the entrypoint command allows you to run scripts before the container goes up. 
