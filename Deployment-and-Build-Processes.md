@@ -97,3 +97,5 @@ Files output to /build folder
 
 * Files from stage one /build are copied into the default apache folder for serving
 * When the container is spun up ( ie. ```docker-compose up client``` ) the entrypoint command allows you to run scripts before the container goes up. 
+
+See also: https://github.com/uwcirg/tb-mobile-app/wiki/Hosting---infrastructure-details,-from-CIRG's-puppet-system 
